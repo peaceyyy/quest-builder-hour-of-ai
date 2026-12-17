@@ -177,6 +177,13 @@ const featureQuestion: CSSProperties = {
   lineHeight: 1.15,
 };
 
+const questionBullet: CSSProperties = {
+  ...contextLine,
+  margin: 0,
+  display: 'list-item',
+  listStyleType: 'disc',
+};
+
 const phase: CSSProperties = {
   margin: '0 0 18px',
   color: 'var(--osd-accent)',
@@ -432,7 +439,6 @@ const FirstBreakoutBrief: Page = () => (
         <Step><Point><strong>Safer Communities</strong> · Find the Safe Spot — guide a player to an evacuation center.</Point></Step>
         <Step><Point><strong>Better Together</strong> · The New Classmate — help a new student explore school.</Point></Step>
         <Step><Point>Choose one theme for your game. Build, test, and explain your choices. Each theme has a <strong>₱500</strong> prize.</Point></Step>
-        <Step><Point>Judging · Theme 20 · Gameplay 25 · Creativity 20 · Creator’s choices 35. Total 100.</Point></Step>
       </Steps>
     </div>
   </WorkshopPage>
@@ -446,8 +452,7 @@ const FirstBreakout: Page = () => (
     <div style={rows}>
       <Steps>
         <Step><Point>Build a world with one hero, one object, and a path between them.</Point></Step>
-        <Step><Point>Press <strong>Run</strong> to test the path. Try changing one block if you get stuck.</Point></Step>
-        <Step><Point>Ask an assistant if you need help. Pause at Level 6.</Point></Step>
+        <Step><Point>Don't be shy to ask a facilitating Ate/Kuya if you need help. Let's pause at Level 6 before we proceed!</Point></Step>
       </Steps>
     </div>
   </WorkshopPage>
@@ -456,13 +461,17 @@ const FirstBreakout: Page = () => (
 // Google Slides page 25
 const CheckYourArtwork: Page = () => (
   <WorkshopPage title="Welcome Back | Check Your Artwork">
-    <p style={featureQuestion}>Could your hero reach the object?</p>
-    <div style={rows}>
+    <ul style={{ ...featureQuestion, paddingLeft: 54, listStyleType: 'disc' }}>
+      <li>So, can your hero reach the object?</li>
+    </ul>
+    <Steps>
+      <Step><p style={contextLine}>Look at two pictures made from the same prompt choices.</p></Step>
+    </Steps>
+    <div role="list" style={{ ...rows, paddingLeft: 54 }}>
       <Steps>
-        <Step><Point>Look at two pictures made from the same prompt choices.</Point></Step>
-        <Step><Point>What is one difference you notice?</Point></Step>
-        <Step><Point>Which picture fits your quest better?</Point></Step>
-        <Step><Point>What would you change about it?</Point></Step>
+        <Step><p role="listitem" style={questionBullet}>What is one difference you notice?</p></Step>
+        <Step><p role="listitem" style={questionBullet}>Which picture fits your quest better?</p></Step>
+        <Step><p role="listitem" style={questionBullet}>What would you change about it?</p></Step>
       </Steps>
     </div>
   </WorkshopPage>
@@ -483,6 +492,7 @@ const AnAISurprise: Page = () => (
           <Steps>
             <Step><Point>What did the picture add on its own?</Point></Step>
             <Step><Point>The fox has two tails! Would that fit your game?</Point></Step>
+            <Step><Point>An <strong>AI hallucination</strong> happens when AI makes something up and presents it as real. Check facts with a trusted source.</Point></Step>
           </Steps>
         </div>
       </div>
@@ -563,10 +573,10 @@ const ShowcaseRubric: Page = () => (
     <p style={contextLine}>The judges will score each game out of <strong>100 points</strong>.</p>
     <div style={rows}>
       <Steps>
-        <Step><LabeledRow label="20 points">Problem and theme. Show the issue your quest tackles.</LabeledRow></Step>
-        <Step><LabeledRow label="25 points">Events and gameplay. Make it playable from start to finish.</LabeledRow></Step>
-        <Step><LabeledRow label="20 points">Creativity. Bring your own ideas to the story and design.</LabeledRow></Step>
-        <Step><LabeledRow label="35 points">Creator’s choices. Explain what you built and why.</LabeledRow></Step>
+        <Step><LabeledRow label="35 points">Problem and theme. Connect your quest to a real-world problem.</LabeledRow></Step>
+        <Step><LabeledRow label="30 points">Events and gameplay. Make it playable from start to finish.</LabeledRow></Step>
+        <Step><LabeledRow label="25 points">Creativity. Bring your own ideas to the story, characters, and design.</LabeledRow></Step>
+        <Step><LabeledRow label="20 points">Creator’s choices and explanation. Tell us how you built it and why.</LabeledRow></Step>
       </Steps>
     </div>
   </WorkshopPage>
@@ -580,7 +590,6 @@ const BuildOff: Page = () => (
     <div style={rows}>
       <Steps>
         <Step><Point>Return to your assigned breakout room.</Point></Step>
-        <Step><Point>Play your game, change one thing, then test it again.</Point></Step>
         <Step><Point>Use the final five minutes to get ready to show your quest.</Point></Step>
       </Steps>
     </div>
@@ -605,10 +614,10 @@ const LearningRecap: Page = () => (
   <WorkshopPage title="Today, You Learned About…">
     <div style={rows}>
       <Steps>
-        <Step><Point>Break a game into parts you can build and test.</Point></Step>
-        <Step><Point>Tell your program what happens and when.</Point></Step>
-        <Step><Point>Decide whether a suggested image fits your idea.</Point></Step>
-        <Step><Point>Make your own design choices and explain them.</Point></Step>
+        <Step><Point><strong>1.</strong> Break a game into parts you can build and test.</Point></Step>
+        <Step><Point><strong>2.</strong> Tell your program what happens and when.</Point></Step>
+        <Step><Point><strong>3.</strong> Decide whether a suggested image fits your idea.</Point></Step>
+        <Step><Point><strong>4.</strong> Make your own design choices and explain them.</Point></Step>
         <Step><p style={callout}><strong>Question of the Day:</strong> How do you decide if an AI image is right for your idea?</p></Step>
       </Steps>
     </div>
@@ -681,9 +690,9 @@ export default [
   CheckYourArtwork,
   HowAIImagesWork,
   AnAISurprise,
-  WalkthroughTwo,
   EventsAndBehaviors,
   SpritesAndScenes,
+  WalkthroughTwo,
   ReadyToBuild,
   ShowcaseTracks,
   ShowcaseRubric,

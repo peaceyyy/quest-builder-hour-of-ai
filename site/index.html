@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Learner slides and facilitator reference for the Hour of AI Quest Builder workshop.">
+    <title>Hour of AI | Quest Builder Workshop</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, sans-serif;
+        background: #fffcf7;
+        color: #22182c;
+      }
+      body {
+        margin: 0;
+        border-top: .45rem solid #4b38ab;
+      }
+      main {
+        max-width: 57rem;
+        margin-inline: auto;
+        padding: clamp(2rem, 8vw, 6rem) clamp(1.25rem, 5vw, 3rem);
+      }
+      header { margin-bottom: 2rem; }
+      .program { color: #4b38ab; font-weight: 700; }
+      h1 {
+        font-size: clamp(2.7rem, 8vw, 5rem);
+        line-height: 1;
+        letter-spacing: -.045em;
+        margin: .4rem 0 .85rem;
+      }
+      p { margin: 0; }
+      nav {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+        gap: 1rem;
+      }
+      .deck {
+        display: flex;
+        flex-direction: column;
+        gap: .65rem;
+        border: 1px solid #ded7ed;
+        border-radius: 1rem;
+        padding: clamp(1.2rem, 4vw, 1.75rem);
+        background: #fff;
+        color: inherit;
+        text-decoration: none;
+      }
+      .deck:focus-visible { outline: .2rem solid #4b38ab; outline-offset: .2rem; }
+      .deck:hover { border-color: #7461c6; }
+      .deck h2 { margin: 0; color: #4b38ab; font-size: 1.4rem; text-decoration: underline; }
+      .deck p, header > p:last-child { color: #51485c; line-height: 1.5; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="program">Hour of AI Philippines 2026</p>
+        <h1>Quest Builder</h1>
+        <p>A workshop by DEVCON Kids Cebu and USC CISCO</p>
+      </header>
+      <nav aria-label="Workshop decks">
+        <a class="deck" href="./s/quest-builder-hour-of-ai/">
+          <h2>Learner deck</h2>
+          <p>Follow the workshop from the drawing warm-up through the Quest Build-Off and showcase.</p>
+        </a>
+        <a class="deck" href="./s/quest-builder-hour-of-ai-reference/">
+          <h2>Facilitator reference</h2>
+          <p>Review Quest Builder levels, discussion prompts, and optional teaching slides before facilitating.</p>
+        </a>
+      </nav>
+    </main>
+  </body>
+</html>

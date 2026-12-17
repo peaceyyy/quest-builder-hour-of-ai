@@ -3,8 +3,8 @@ import { appendFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, writeFile
 import { join } from 'node:path';
 
 const projectRoot = join(import.meta.dir, '..');
-const deckId = 'quest-builder-hour-of-ai';
-const repositoryName = process.argv[2] ?? deckId;
+const deckIds = ['quest-builder-hour-of-ai', 'quest-builder-hour-of-ai-reference'];
+const repositoryName = process.argv[2] ?? 'quest-builder-hour-of-ai';
 const configuredBasePath = process.env.PAGES_BASE_PATH ?? `/${repositoryName}`;
 const base = `${configuredBasePath.replace(/\/$/, '')}/`;
 
@@ -12,23 +12,25 @@ if (!/^\/(?:[A-Za-z0-9][A-Za-z0-9._-]{0,99}\/)?$/.test(base)) {
   throw new Error('Provide a Pages base path such as /quest-builder-hour-of-ai/ or /.');
 }
 
-const learnerDeck = join(projectRoot, 'slides', deckId);
-const source = readFileSync(join(learnerDeck, 'index.tsx'), 'utf8');
-
-// The notes array sits immediately before the default page export in this deck.
-const notesBlock = /^export const notes\b[^\r\n]*\[\r?\n[\s\S]*?^\];(?=\s*export default \[)/m;
-const publicSource = source.replace(notesBlock, '');
-if (publicSource === source || /^export const notes\b/m.test(publicSource)) {
-  throw new Error('Could not remove the presenter notes from the learner deck. No site was built.');
-}
-
 const buildsDir = join(projectRoot, '.pages-build');
 mkdirSync(buildsDir, { recursive: true });
 const buildWorkspace = mkdtempSync(join(buildsDir, 'export-'));
-const publicDeck = join(buildWorkspace, 'slides', deckId);
-mkdirSync(publicDeck, { recursive: true });
-cpSync(join(learnerDeck, 'assets'), join(publicDeck, 'assets'), { recursive: true });
-writeFileSync(join(publicDeck, 'index.tsx'), publicSource);
+
+// Both decks declare their notes immediately before the default page export.
+const notesBlock = /^export const notes\b[^\r\n]*\[\r?\n[\s\S]*?^\];(?=\s*export default \[)/m;
+for (const deckId of deckIds) {
+  const deck = join(projectRoot, 'slides', deckId);
+  const source = readFileSync(join(deck, 'index.tsx'), 'utf8');
+  const publicSource = source.replace(notesBlock, '');
+  if (publicSource === source || /^export const notes\b/m.test(publicSource)) {
+    throw new Error(`Could not remove presenter notes from ${deckId}. No site was built.`);
+  }
+
+  const publicDeck = join(buildWorkspace, 'slides', deckId);
+  mkdirSync(publicDeck, { recursive: true });
+  cpSync(join(deck, 'assets'), join(publicDeck, 'assets'), { recursive: true });
+  writeFileSync(join(publicDeck, 'index.tsx'), publicSource);
+}
 cpSync(join(projectRoot, 'tsconfig.json'), join(buildWorkspace, 'tsconfig.json'));
 
 const config = {
@@ -49,24 +51,18 @@ if (!app.includes(`"${base}assets/`)) {
   throw new Error(`OpenSlide did not use ${base} for the public asset URLs. Do not upload this build.`);
 }
 
-// GitHub Pages can then serve or refresh the deck URL without an SPA rewrite.
-const route = `s/${deckId}/`;
-const deckRoute = join(siteDir, 's', deckId);
-mkdirSync(deckRoute, { recursive: true });
-writeFileSync(join(deckRoute, 'index.html'), app);
-writeFileSync(entryPath, `<!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=./${route}">
-<title>Hour of AI | Quest Builder Workshop</title>
-<a href="./${route}">Open the Quest Builder workshop</a>
-</html>
-`);
+// Each deck URL works when opened directly or refreshed on GitHub Pages.
+for (const deckId of deckIds) {
+  const deckRoute = join(siteDir, 's', deckId);
+  mkdirSync(deckRoute, { recursive: true });
+  writeFileSync(join(deckRoute, 'index.html'), app);
+}
+cpSync(join(projectRoot, 'site', 'index.html'), entryPath);
 writeFileSync(join(siteDir, '.nojekyll'), '');
 
 if (process.env.GITHUB_OUTPUT) {
   appendFileSync(process.env.GITHUB_OUTPUT, `site_dir=${siteDir}\n`);
 }
 
-console.log(`\nLearner site built at ${siteDir}`);
-console.log(`Deck URL path: ${base}${route}`);
+console.log(`\nWorkshop site built at ${siteDir}`);
+console.log(`Homepage URL path: ${base}`);
