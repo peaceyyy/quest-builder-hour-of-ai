@@ -1,0 +1,69 @@
+name: Deploy learner deck to GitHub Pages
+
+on:
+  push:
+    paths:
+      - 'slides/quest-builder-hour-of-ai/**'
+      - 'scripts/build-github-pages.ts'
+      - 'vendor/open-slide-core-*.tgz'
+      - 'package.json'
+      - 'bun.lock'
+      - 'tsconfig.json'
+      - '.github/workflows/learner-deck-pages.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: learner-deck-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.5'
+
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Install the pinned OpenSlide build
+        run: |
+          npm pkg set 'dependencies.@open-slide/core=file:./vendor/open-slide-core-2.6.0-git.04e04339.tgz'
+          bun install --production --ignore-scripts
+
+      - name: Build the learner deck
+        id: learner
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: bun scripts/build-github-pages.ts
+
+      - name: Upload the learner site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ steps.learner.outputs.site_dir }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
