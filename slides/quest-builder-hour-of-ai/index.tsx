@@ -25,7 +25,7 @@ import keepLearningImage from './assets/45-keep-learning.png';
 import thankYouImage from './assets/47-thank-you.png';
 
 export const meta: SlideMeta = {
-  title: 'Hour of AI | Quest Builder Workshop',
+  title: 'Hour of AI • Quest Builder Workshop',
   createdAt: '2026-12-16T14:35:08Z',
 };
 
@@ -418,7 +418,7 @@ const WalkthroughOne: Page = () => (
 );
 
 const DemoHandoff: Page = () => (
-  <WorkshopPage title="Walkthrough 1 | Let’s Build a World">
+  <WorkshopPage title="Walkthrough 1 • Let’s Build a World">
     <p style={phase}>Live demo · Levels 1–6</p>
     <p style={featureQuestion}>How can we give our hero a goal and a path to reach it?</p>
     <div style={rows}>
@@ -431,7 +431,7 @@ const DemoHandoff: Page = () => (
 );
 
 const FirstBreakoutBrief: Page = () => (
-  <WorkshopPage title="Before Breakout 1 | Your Quest Challenge">
+  <WorkshopPage title="Before Breakout 1 • Your Quest Challenge">
     <p style={{ ...contextLine, fontSize: 36 }}>First, build a simple world to Level 6. Later, you can enter the Quest Build-Off.</p>
     <div style={{ ...rows, gap: 10 }}>
       <Steps>
@@ -446,7 +446,7 @@ const FirstBreakoutBrief: Page = () => (
 
 // Google Slides page 24
 const FirstBreakout: Page = () => (
-  <WorkshopPage title="Breakout Session #1 | Make Your World">
+  <WorkshopPage title="Breakout Session #1 • Make Your World">
     <p style={phase}>15 minutes · Level 6</p>
     <p style={featureQuestion}>Can your hero reach the object?</p>
     <div style={rows}>
@@ -460,7 +460,7 @@ const FirstBreakout: Page = () => (
 
 // Google Slides page 25
 const CheckYourArtwork: Page = () => (
-  <WorkshopPage title="Welcome Back | Check Your Artwork">
+  <WorkshopPage title="Welcome Back • Check Your Artwork">
     <ul style={{ ...featureQuestion, paddingLeft: 54, listStyleType: 'disc' }}>
       <li>So, can your hero reach the object?</li>
     </ul>
@@ -509,7 +509,7 @@ const AnAISurprise: Page = () => (
 
 // Google Slides page 32
 const WalkthroughTwo: Page = () => (
-  <WorkshopPage title="Walkthrough 2 | Make It Interactive">
+  <WorkshopPage title="Walkthrough 2 • Make It Interactive">
     <p style={phase}>Level 7 · Touch events</p>
     <p style={featureQuestion}>When your hero touches an object, what should happen?</p>
     <div style={rows}>
@@ -541,7 +541,7 @@ const QuestBuilderLink: Page = () => (
 );
 
 const ReadyToBuild: Page = () => (
-  <WorkshopPage title="Welcome Back | Ready to Build?">
+  <WorkshopPage title="Welcome Back • Ready to Build?">
     <p style={featureQuestion}>What will happen when your hero touches something?</p>
     <div style={rows}>
       <Steps>

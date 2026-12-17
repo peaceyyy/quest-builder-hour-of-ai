@@ -35,7 +35,7 @@ cpSync(join(projectRoot, 'tsconfig.json'), join(buildWorkspace, 'tsconfig.json')
 
 const config = {
   base,
-  build: { showSlideBrowser: false, showSlideUi: false, allowHtmlDownload: false },
+  build: { showSlideBrowser: false, showSlideUi: true, allowHtmlDownload: false },
 };
 writeFileSync(join(buildWorkspace, 'open-slide.config.ts'), `export default ${JSON.stringify(config)};\n`);
 
@@ -51,11 +51,13 @@ if (!app.includes(`"${base}assets/`)) {
   throw new Error(`OpenSlide did not use ${base} for the public asset URLs. Do not upload this build.`);
 }
 
-// Each deck URL works when opened directly or refreshed on GitHub Pages.
+// GitHub Pages needs a static entry for each OpenSlide browser route.
 for (const deckId of deckIds) {
-  const deckRoute = join(siteDir, 's', deckId);
-  mkdirSync(deckRoute, { recursive: true });
-  writeFileSync(join(deckRoute, 'index.html'), app);
+  for (const view of ['', 'presenter', 'embed']) {
+    const routeDir = join(siteDir, 's', deckId, view);
+    mkdirSync(routeDir, { recursive: true });
+    writeFileSync(join(routeDir, 'index.html'), app);
+  }
 }
 cpSync(join(projectRoot, 'site', 'index.html'), entryPath);
 writeFileSync(join(siteDir, '.nojekyll'), '');

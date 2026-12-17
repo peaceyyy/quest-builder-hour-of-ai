@@ -16,7 +16,7 @@ import originalReflectionImage from './assets/41-hq-reflection.png';
 import fairnessAppendixImage from './assets/49-hq-ai-fairness.png';
 
 export const meta: SlideMeta = {
-  title: 'Hour of AI | Quest Builder Facilitator Reference',
+  title: 'Hour of AI • Quest Builder Facilitator Reference',
   createdAt: '2026-12-16T14:35:08Z',
 };
 
