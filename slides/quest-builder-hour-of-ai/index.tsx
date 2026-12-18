@@ -699,6 +699,16 @@ const Congratulations: Page = () => (
   </WorkshopPage>
 );
 
+const ClosingRemarks: Page = () => (
+  <WorkshopPage>
+    <div style={{ height: 600, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 24, textAlign: 'center' }}>
+      <h1 style={{ ...titleStyle, margin: 0, fontSize: 108 }}>Closing Remarks</h1>
+      <p style={{ ...featureQuestion, margin: 0 }}>USC CISCO President</p>
+      <p style={{ ...contextLine, margin: 0 }}>Celebrating today’s builders and looking ahead to more tech adventures.</p>
+    </div>
+  </WorkshopPage>
+);
+
 // Google Slides page 47
 const ThankYou: Page = () => (
   <SourcePage image={thankYouImage} description="Thanks for joining DEVCON Kids, with event partner logos" />
@@ -754,5 +764,6 @@ export default [
   KeepLearning,
   Congratulations,
   ComputingExamples,
+  ClosingRemarks,
   ThankYou,
 ] satisfies Page[];
