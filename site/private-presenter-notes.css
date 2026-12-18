@@ -1,0 +1,37 @@
+body.has-private-presenter-notes {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+#private-presenter-notes {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .75rem;
+  padding: .4rem 1rem;
+  font: .82rem system-ui, sans-serif;
+  color: #f6f3ff;
+  background: #241c38;
+}
+
+#private-presenter-notes button {
+  padding: .3rem .65rem;
+  border: 1px solid #c3b2f1;
+  border-radius: .35rem;
+}
+
+#private-presenter-notes button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.has-private-presenter-notes #root {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Fit OpenSlide's full-height presenter surface below the private notes bar. */
+.has-private-presenter-notes #root > .h-dvh { height: 100%; }

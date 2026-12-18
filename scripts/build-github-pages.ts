@@ -15,6 +15,8 @@ if (!/^\/(?:[A-Za-z0-9][A-Za-z0-9._-]{0,99}\/)?$/.test(base)) {
 const buildsDir = join(projectRoot, '.pages-build');
 mkdirSync(buildsDir, { recursive: true });
 const buildWorkspace = mkdtempSync(join(buildsDir, 'export-'));
+const siteSource = join(projectRoot, 'site');
+cpSync(join(siteSource, 'private-presenter-notes.js'), join(buildWorkspace, 'private-presenter-notes.js'));
 
 // Both decks declare their notes immediately before the default page export.
 const notesBlock = /^export const notes\b[^\r\n]*\[\r?\n[\s\S]*?^\];(?=\s*export default \[)/m;
@@ -26,10 +28,19 @@ for (const deckId of deckIds) {
     throw new Error(`Could not remove presenter notes from ${deckId}. No site was built.`);
   }
 
+  // Keep the slide IDs needed to match locally loaded notes after a reorder.
+  const pageExport = publicSource.match(/^export default \[((?:\s*[a-zA-Z_$][\w$]*,)+)\s*\] satisfies Page\[\];/m);
+  if (!pageExport) throw new Error(`Could not read the page IDs in ${deckId}.`);
+  const pageIds = pageExport[1].split(',').map((id) => id.trim()).filter(Boolean);
+  if (new Set(pageIds).size !== pageIds.length) throw new Error(`Page IDs must be unique in ${deckId}.`);
+  const notesReader = `export const notes = readPrivatePresenterNotes(${JSON.stringify(deckId)}, ${JSON.stringify(pageIds)});`;
+  const stagedSource = `import { readPrivatePresenterNotes } from '../../private-presenter-notes.js';\n`
+    + publicSource.replace(/^export default /m, `${notesReader}\n\nexport default `);
+
   const publicDeck = join(buildWorkspace, 'slides', deckId);
   mkdirSync(publicDeck, { recursive: true });
   cpSync(join(deck, 'assets'), join(publicDeck, 'assets'), { recursive: true });
-  writeFileSync(join(publicDeck, 'index.tsx'), publicSource);
+  writeFileSync(join(publicDeck, 'index.tsx'), stagedSource);
 }
 cpSync(join(projectRoot, 'tsconfig.json'), join(buildWorkspace, 'tsconfig.json'));
 
@@ -51,15 +62,27 @@ if (!app.includes(`"${base}assets/`)) {
   throw new Error(`OpenSlide did not use ${base} for the public asset URLs. Do not upload this build.`);
 }
 
+for (const filename of ['private-presenter-notes.js', 'private-presenter-notes.css']) {
+  cpSync(join(siteSource, filename), join(siteDir, 'assets', filename));
+}
+const presenterApp = app.replace('</head>',
+  `  <link rel="stylesheet" href="${base}assets/private-presenter-notes.css">\n`
+  + `  <script type="module">\n`
+  + `    import { mountPrivatePresenterNotes } from '${base}assets/private-presenter-notes.js';\n`
+  + `    mountPrivatePresenterNotes();\n`
+  + `  </script>\n</head>`,
+);
+if (presenterApp === app) throw new Error('Could not add the private notes controls to Presenter View.');
+
 // GitHub Pages needs a static entry for each OpenSlide browser route.
 for (const deckId of deckIds) {
   for (const view of ['', 'presenter', 'embed']) {
     const routeDir = join(siteDir, 's', deckId, view);
     mkdirSync(routeDir, { recursive: true });
-    writeFileSync(join(routeDir, 'index.html'), app);
+    writeFileSync(join(routeDir, 'index.html'), view === 'presenter' ? presenterApp : app);
   }
 }
-cpSync(join(projectRoot, 'site', 'index.html'), entryPath);
+cpSync(join(siteSource, 'index.html'), entryPath);
 writeFileSync(join(siteDir, '.nojekyll'), '');
 
 if (process.env.GITHUB_OUTPUT) {

@@ -5,7 +5,7 @@ on:
     paths:
       - 'slides/quest-builder-hour-of-ai/**'
       - 'slides/quest-builder-hour-of-ai-reference/**'
-      - 'site/index.html'
+      - 'site/**'
       - 'scripts/build-github-pages.ts'
       - 'vendor/open-slide-core-*.tgz'
       - 'package.json'

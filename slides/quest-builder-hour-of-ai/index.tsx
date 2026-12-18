@@ -19,10 +19,13 @@ import anAISurpriseImage from './assets/30-ai-surprise.png';
 import eventsAndBehaviorsImage from './assets/33-events-and-behaviors.png';
 import spritesAndScenesImage from './assets/34-sprites-and-scenes.png';
 import questBuilderLinkImage from './assets/36-quest-builder-link.png';
+import projectSubmissionQr from './assets/project-submission-qr.png';
 import postTestImage from './assets/43-post-test.png';
 import certificateImage from './assets/44-certificate.png';
 import keepLearningImage from './assets/45-keep-learning.png';
 import thankYouImage from './assets/47-thank-you.png';
+import image from './assets/image.png';
+
 
 export const meta: SlideMeta = {
   title: 'Hour of AI • Quest Builder Workshop',
@@ -177,13 +180,6 @@ const featureQuestion: CSSProperties = {
   lineHeight: 1.15,
 };
 
-const questionBullet: CSSProperties = {
-  ...contextLine,
-  margin: 0,
-  display: 'list-item',
-  listStyleType: 'disc',
-};
-
 const phase: CSSProperties = {
   margin: '0 0 18px',
   color: 'var(--osd-accent)',
@@ -230,19 +226,19 @@ const actionLink: CSSProperties = {
   textUnderlineOffset: '0.16em',
 };
 
-function WorkshopPage({ title, children }: { title: string; children: ReactNode }) {
+function WorkshopPage({ title, children }: { title?: string; children?: ReactNode }) {
   return (
     <main style={workshopCanvas}>
       <img src={workshopMasthead} alt="" aria-hidden="true" style={masthead} />
       <img src={workshopFooter} alt="" aria-hidden="true" style={footer} />
-      <h1 style={titleStyle}>{title}</h1>
+      {title && <h1 style={titleStyle}>{title}</h1>}
       {children}
     </main>
   );
 }
 
-function Point({ children }: { children: ReactNode }) {
-  return <p style={point}>{children}</p>;
+function Point({ children, style }: { children: ReactNode; style?: CSSProperties }) {
+  return <p style={{ ...point, ...style }}>{children}</p>;
 }
 
 function LabeledRow({ label, children, color }: {
@@ -260,9 +256,7 @@ function LabeledRow({ label, children, color }: {
 
 function ActionLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a href={href} target="_blank" rel="noreferrer" style={actionLink}>
-      {children}
-    </a>
+    null
   );
 }
 
@@ -295,16 +289,20 @@ const PreTest: Page = () => (
   </SourcePage>
 );
 
+const Page39: Page = () => <SourcePage image={preTestImage} description="Student pre-test with a QR code"></SourcePage>;
+
+const Page38: Page = () => <SourcePage image={preTestImage} description="Student pre-test with a QR code"></SourcePage>;
+
 // Google Slides page 9
 const DrawAlong: Page = () => (
   <WorkshopPage title="Describe It, Then Draw It">
     <p style={prompt}>Draw a small crab carrying a lantern.</p>
     <div style={rows}>
       <Steps>
-        <Step><Point>Open the board from chat. Pick an empty spot. Paint or paper works too.</Point></Step>
+        <Step><Point>Open the board from chat. Pick an empty spot. Paint or paper works too!</Point></Step>
         <Step><Point>Take two to three minutes to draw your crab.</Point></Step>
         <Step><Point>What did you add to your crab or lantern?</Point></Step>
-        <Step><Point>What made you choose that detail?</Point></Step>
+        <Step><Point style={{ fontStyle: 'italic' }}><span style={{ fontStyle: 'italic' }}><span style={{ fontStyle: 'normal' }}>Participate in the chat</span>{': “I added ___ because ___.” '}</span></Point></Step>
       </Steps>
     </div>
   </WorkshopPage>
@@ -316,8 +314,30 @@ const GenerativeAI: Page = () => (
 );
 
 // Google Slides page 12
+const dragonSlideLayer: CSSProperties = {
+  ...sourceImage,
+  position: 'absolute',
+  inset: 0,
+};
+
 const ImagineADragon: Page = () => (
-  <SourcePage image={imagineADragonImage} description="A description of an imaginary lavender dragon" />
+  <main style={sourceFrame}>
+    <img
+      src={imagineADragonImage}
+      alt="My imagination. Instruction: Imagine a friendly dragon wearing a crown."
+      style={{ ...dragonSlideLayer, clipPath: 'inset(0 0 52% 0)' }}
+    />
+    <img src={imagineADragonImage} alt="" aria-hidden="true" style={{ ...dragonSlideLayer, clipPath: 'inset(82% 0 0 0)' }} />
+    <Steps>
+      <Step>
+        <img
+          src={imagineADragonImage}
+          alt="I picture a little lavender dragon with mint-green wings and a gold crown that keeps slipping over one eye. It grins and puffs a tiny heart-shaped cloud of smoke."
+          style={{ ...dragonSlideLayer, clipPath: 'inset(48% 0 18% 0)' }}
+        />
+      </Step>
+    </Steps>
+  </main>
 );
 
 // Google Slides page 13
@@ -328,7 +348,7 @@ const DragonExample: Page = () => (
 // Google Slides page 14
 const QuestionOfTheDay: Page = () => (
   <WorkshopPage title="Does the Picture Match My Idea?">
-    <p style={contextLine}>A prompt is like a spell in a game. The words guide what appears.</p>
+    <p style={contextLine}>Check the picture against the details that matter to your quest.</p>
     <div style={rows}>
       <Steps>
         <Step><Point>What did I ask for?</Point></Step>
@@ -346,10 +366,11 @@ const LessonObjectives: Page = () => (
     <p style={contextLine}>By the end of the workshop, you’ll be able to:</p>
     <div style={rows}>
       <Steps>
-        <Step><Point>Break a big project into parts you can build one at a time.</Point></Step>
-        <Step><Point>Use events to tell a program what should happen and when.</Point></Step>
-        <Step><Point>Judge whether an AI image fits your idea and decide what to do next.</Point></Step>
-        <Step><Point>Explain how your own choices shape what you create.</Point></Step>
+        <Step><Point>Get started with Quest Builder and block-based coding.</Point></Step>
+        <Step><Point>Break a game into smaller parts.</Point></Step>
+        <Step><Point>Use events to make things happen in the game.</Point></Step>
+        <Step><Point>Check whether AI artwork fits your idea.</Point></Step>
+        <Step><Point>Explain a choice you made in your game.</Point></Step>
       </Steps>
     </div>
   </WorkshopPage>
@@ -419,20 +440,19 @@ const WalkthroughOne: Page = () => (
 
 const DemoHandoff: Page = () => (
   <WorkshopPage title="Walkthrough 1 • Let’s Build a World">
-    <p style={phase}>Live demo · Levels 1–6</p>
+    <p style={phase}>Levels 1–6</p>
     <p style={featureQuestion}>How can we give our hero a goal and a path to reach it?</p>
     <div style={rows}>
       <Steps>
-        <Step><Point>Watch the demo lead make a hero and an object.</Point></Step>
-        <Step><Point>Look for the blocks that make a path. Predict what will happen when we press <strong>Run</strong>.</Point></Step>
+        <Step><Point>Follow along as our facilitator builds a hero, an object, and a path between them.</Point></Step>
       </Steps>
     </div>
   </WorkshopPage>
 );
 
 const FirstBreakoutBrief: Page = () => (
-  <WorkshopPage title="Before Breakout 1 • Your Quest Challenge">
-    <p style={{ ...contextLine, fontSize: 36 }}>First, build a simple world to Level 6. Later, you can enter the Quest Build-Off.</p>
+  <WorkshopPage title="Your Quest Challenge!">
+    <p style={{ ...contextLine, fontSize: 36 }}>Choose a theme to guide what you build next.</p>
     <div style={{ ...rows, gap: 10 }}>
       <Steps>
         <Step><Point><strong>Planet Protectors</strong> · Reef Rescue — collect plastic before it reaches the reef.</Point></Step>
@@ -447,32 +467,34 @@ const FirstBreakoutBrief: Page = () => (
 // Google Slides page 24
 const FirstBreakout: Page = () => (
   <WorkshopPage title="Breakout Session #1 • Make Your World">
-    <p style={phase}>15 minutes · Level 6</p>
+    <p style={phase}>Level 6 Checkpoint · 5–10 minutes</p>
     <p style={featureQuestion}>Can your hero reach the object?</p>
     <div style={rows}>
-      <Steps>
-        <Step><Point>Build a world with one hero, one object, and a path between them.</Point></Step>
-        <Step><Point>Don't be shy to ask a facilitating Ate/Kuya if you need help. Let's pause at Level 6 before we proceed!</Point></Step>
-      </Steps>
+      <Point>Show your Ate or Kuya what you’ve built so far.</Point>
+      <Point>Test your path or get help getting unstuck. Pause at Level 6.</Point>
     </div>
   </WorkshopPage>
 );
 
 // Google Slides page 25
+const checkpointResponse: CSSProperties = {
+  margin: 0,
+  border: '2px solid #C6B8EA',
+  borderRadius: 'var(--osd-radius)',
+  padding: '26px 44px',
+  backgroundColor: '#F1EDF8',
+  color: 'var(--osd-accent)',
+  fontSize: 78,
+  fontWeight: 750,
+  textAlign: 'center',
+};
+
 const CheckYourArtwork: Page = () => (
-  <WorkshopPage title="Welcome Back • Check Your Artwork">
-    <ul style={{ ...featureQuestion, paddingLeft: 54, listStyleType: 'disc' }}>
-      <li>So, can your hero reach the object?</li>
-    </ul>
-    <Steps>
-      <Step><p style={contextLine}>Look at two pictures made from the same prompt choices.</p></Step>
-    </Steps>
-    <div role="list" style={{ ...rows, paddingLeft: 54 }}>
-      <Steps>
-        <Step><p role="listitem" style={questionBullet}>What is one difference you notice?</p></Step>
-        <Step><p role="listitem" style={questionBullet}>Which picture fits your quest better?</p></Step>
-        <Step><p role="listitem" style={questionBullet}>What would you change about it?</p></Step>
-      </Steps>
+  <WorkshopPage title="Welcome Back, Quest Builders!">
+    <p style={featureQuestion}>So, can your hero reach the object?</p>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 280px)', gap: 24 }}>
+      <p style={{ ...(checkpointResponse), translate: '459.98px 72.54px', textAlign: undefined, minWidth: '0px', minHeight: '0px', maxWidth: 'none', maxHeight: 'none', flexShrink: '0', flexGrow: '0', flexBasis: 'auto', width: '292.39px', height: '172.33px' }}>YES?</p>
+      <p style={{ ...(checkpointResponse), translate: '589.14px 72.54px' }}>NO?</p>
     </div>
   </WorkshopPage>
 );
@@ -510,14 +532,13 @@ const AnAISurprise: Page = () => (
 // Google Slides page 32
 const WalkthroughTwo: Page = () => (
   <WorkshopPage title="Walkthrough 2 • Make It Interactive">
-    <p style={phase}>Level 7 · Touch events</p>
-    <p style={featureQuestion}>When your hero touches an object, what should happen?</p>
+    <p style={phase}>Levels 7–14 · Events, characters, and scenes</p>
+    <p style={featureQuestion}>How can your quest respond to what the player does?</p>
     <div style={rows}>
       <Steps>
         <Step><Point>Choose what starts the code. That’s the <strong>event</strong>.</Point></Step>
         <Step><Point>Choose what the game does next. That’s the <strong>action</strong>.</Point></Step>
-        <Step><Point>Predict what will happen, then press <strong>Run</strong> to check.</Point></Step>
-        <Step><Point>Try Levels 8–14 once the touch event works.</Point></Step>
+        <Step><Point>Bring your quest to life with new characters, behaviors, or scenes!</Point></Step>
       </Steps>
     </div>
   </WorkshopPage>
@@ -541,11 +562,11 @@ const QuestBuilderLink: Page = () => (
 );
 
 const ReadyToBuild: Page = () => (
-  <WorkshopPage title="Welcome Back • Ready to Build?">
-    <p style={featureQuestion}>What will happen when your hero touches something?</p>
+  <WorkshopPage title="Welcome Back, Ready to Build?">
+    <p style={featureQuestion}>Ready to turn your world into a quest someone else can play?</p>
     <div style={rows}>
       <Steps>
-        <Step><Point>Think of one idea from the walkthrough you want to try.</Point></Step>
+        <Step><Point>Start with your world and add one working touch event.</Point></Step>
         <Step><Point>Choose a showcase theme before heading back to your breakout room.</Point></Step>
       </Steps>
     </div>
@@ -573,8 +594,8 @@ const ShowcaseRubric: Page = () => (
     <p style={contextLine}>The judges will score each game out of <strong>100 points</strong>.</p>
     <div style={rows}>
       <Steps>
-        <Step><LabeledRow label="35 points">Problem and theme. Connect your quest to a real-world problem.</LabeledRow></Step>
-        <Step><LabeledRow label="30 points">Events and gameplay. Make it playable from start to finish.</LabeledRow></Step>
+        <Step><LabeledRow label="30 points">Problem and theme. Connect your quest to a real-world problem.</LabeledRow></Step>
+        <Step><LabeledRow label="25 points">Events and gameplay. Make it playable from start to finish.</LabeledRow></Step>
         <Step><LabeledRow label="25 points">Creativity. Bring your own ideas to the story, characters, and design.</LabeledRow></Step>
         <Step><LabeledRow label="20 points">Creator’s choices and explanation. Tell us how you built it and why.</LabeledRow></Step>
       </Steps>
@@ -585,13 +606,34 @@ const ShowcaseRubric: Page = () => (
 // Google Slides page 39
 const BuildOff: Page = () => (
   <WorkshopPage title="Quest Build-Off">
-    <p style={phase}>30 minutes to build and test · 5 minutes to prepare</p>
+    <p style={phase}>Build, test, and get ready to share</p>
     <p style={featureQuestion}>Make one playable world with one working Level 7 touch event.</p>
     <div style={rows}>
       <Steps>
         <Step><Point>Return to your assigned breakout room.</Point></Step>
-        <Step><Point>Use the final five minutes to get ready to show your quest.</Point></Step>
+        <Step><Point>Have your quest ready to show when we return.</Point></Step>
       </Steps>
+    </div>
+  </WorkshopPage>
+);
+
+const projectSubmissionUrl = 'https://forms.gle/J4XjjpfcqdbzA5167';
+
+const ProjectSubmission: Page = () => (
+  <WorkshopPage title="Submit Your Quest">
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 544px', gap: 84, alignItems: 'center' }}>
+      <div>
+        <p style={featureQuestion}>Ready to share your game?</p>
+        <p style={contextLine}>Scan the QR code or open the form. Have your shareable Quest Builder link ready.</p>
+        <ActionLink href={projectSubmissionUrl}>Open the project submission form</ActionLink>
+      </div>
+      <img
+        src={projectSubmissionQr}
+        alt="QR code for the Quest Builder project submission form"
+        width={544}
+        height={544}
+        style={{ display: 'block', border: '2px solid #DED7ED', borderRadius: 'var(--osd-radius)', imageRendering: 'pixelated' }}
+      />
     </div>
   </WorkshopPage>
 );
@@ -662,18 +704,26 @@ const ThankYou: Page = () => (
   <SourcePage image={thankYouImage} description="Thanks for joining DEVCON Kids, with event partner logos" />
 );
 
+const BlankWorkshopTemplate: Page = () => (
+  <WorkshopPage>
+    {/* Duplicate this slide and add your content here. */}
+    <div style={{ position: 'absolute', left: 750, top: 504, fontSize: '120px', lineHeight: 1.2, minWidth: '0px', minHeight: '0px', maxWidth: 'none', maxHeight: 'none', flexShrink: '0', flexGrow: '0', flexBasis: 'auto', width: '808.88px', height: '142.41px', translate: '-536.02px -35.22px' }}>What is AI?</div>
+    <img src={image} alt="" style={{ position: 'absolute', left: 662, top: 384, width: '784.77px', height: '561.7px', objectFit: 'cover', objectPosition: '50% 50%', minWidth: '0px', minHeight: '0px', maxWidth: 'none', maxHeight: 'none', flexShrink: '0', flexGrow: '0', flexBasis: 'auto', translate: '297.98px -124.9px' }} />
+  </WorkshopPage>
+);
+
 // Entries follow the Page order below.
-
-
 export const notes: (string | undefined)[] = [
 ];
 
 export default [
-  Cover,
   ZoomAdmission,
+  Cover,
   HourOfAIWelcome,
   PreTest,
+  BlankWorkshopTemplate,
   DrawAlong,
+  AIAndPrompt,
   GenerativeAI,
   ImagineADragon,
   DragonExample,
@@ -682,7 +732,6 @@ export default [
   ThreeParts,
   BuildInParts,
   DecomposeAndAlgorithm,
-  AIAndPrompt,
   WalkthroughOne,
   DemoHandoff,
   FirstBreakoutBrief,
@@ -697,6 +746,7 @@ export default [
   ShowcaseTracks,
   ShowcaseRubric,
   BuildOff,
+  ProjectSubmission,
   ShowcaseAndReflection,
   LearningRecap,
   PostTest,
